@@ -618,7 +618,7 @@ EOD;
 		$this->userManager->method('userExists')->willReturn(true);
 		$this->principal->method('findByUri')->willReturn(self::UNIT_TEST_USER1);
 
-		$calendarId = $this->createTestCalendar();
+		$calendarId = (int)$this->createTestCalendar();
 		$calendar = new Calendar($this->backend, $this->backend->getCalendarById($calendarId), $l10n, $config, $logger);
 		$this->backend->updateShares($calendar, [
 			['href' => 'principal:' . self::UNIT_TEST_USER1, 'readOnly' => false],
